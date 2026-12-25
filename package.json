@@ -1,11 +1,12 @@
 {
 	"name": "obsidian-pencil",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"description": "Infinite whiteboard for handwriting with Apple Pencil.",
 	"main": "main.js",
 	"scripts": {
 		"dev": "node esbuild.config.mjs",
-		"build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production"
+		"build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+		"test": "node tests/run.mjs"
 	},
 	"keywords": [],
 	"author": "rcanand",

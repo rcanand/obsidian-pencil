@@ -1,9 +1,9 @@
 {
     "id": "pencil",
     "name": "Pencil",
-    "version": "1.0.6",
+    "version": "1.1.0",
     "minAppVersion": "1.4.0",
-    "description": "Infinite whiteboard for handwriting with Apple Pencil. Supports pencils, erasers, colors, and works on iPad, desktop, and mobile.",
+    "description": "Handwrite and sketch with Apple Pencil on an infinite whiteboard or inside your notes. Works on iPad, desktop and mobile.",
     "author": "rcanand",
     "authorUrl": "https://rcanand.com",
     "fundingUrl": "https://ko-fi.com/rcanand",

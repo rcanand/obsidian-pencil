@@ -2,7 +2,7 @@
 
 An infinite whiteboard for Obsidian. Draw and handwrite with a stylus, mouse, or finger — saved as `.pencil` files right inside your vault.
 
-Pencil is an opinionated, single-slice take on handwriting in Obsidian. The existing whiteboard apps are heavy and loaded with features most people never touch. Pencil does one thing well: a fast, infinite canvas that feels like pen on paper, and nothing more.
+Pencil is an opinionated, single-slice take on handwriting in Obsidian. The existing whiteboard apps are heavy and loaded with features most people never touch. Pencil does one thing well: a fast, infinite canvas that feels like pen on paper.
 
 ## What you get
 
@@ -10,8 +10,12 @@ Pencil is an opinionated, single-slice take on handwriting in Obsidian. The exis
 - **Stylus-first, pressure-aware** — Apple Pencil and other pens get real pressure-thickness variation. Toggle it off anytime.
 - **Mouse and finger too** — no stylus? Draw with a mouse or finger. Pressure is simply held constant.
 - **Palm rejection** — once you've used a pen, finger touches become panning so you can rest your hand. Two-finger pinch to zoom.
-- **Eraser** — stroke-level erase by dragging over what you don't want.
-- **Select & move** — box-select strokes and drag them around.
+- **Eraser** — stroke-level erase by dragging over what you don't want. Hold `E` for a quick erase and let go to return to your pencil.
+- **Paper** — dark or white, plain, lined, grid or dotted. Pick one for each whiteboard, and a default color in settings.
+- **Draw inside your notes** — run **Insert drawing in note** and draw between two paragraphs, without leaving the note.
+- **Export to PDF, PNG and SVG** — sharp vector PDFs, on one big page or on A4 and Letter pages.
+- **Highlighter** — sits under your ink, so your writing stays readable.
+- **Select & edit** — box-select strokes, then move, resize, recolor or duplicate them.
 - **Colors & sizes** — 8 built-in colors plus your own custom palette (native color picker, long-press or right-click to remove). Four stroke widths.
 - **Undo / redo** — full history (`⌘Z` / `⌘⇧Z`, or `Ctrl`).
 - **Saved as vault files** — each whiteboard is a `.pencil` JSON file, versioned and synced with the rest of your notes.
@@ -26,7 +30,9 @@ Pencil is an opinionated, single-slice take on handwriting in Obsidian. The exis
 | Select | `V` | Box-select, then drag to move.          |
 | Pan    | `H` | Drag to pan (also: middle/right mouse). |
 
-Other shortcuts: `⌘/Ctrl+Z` undo, `⌘/Ctrl+Shift+Z` redo, `Delete`/`Backspace` removes the current selection.
+Hold a tool's key to use it for a moment, and let go to return to the tool you had.
+
+Other shortcuts: `⌘/Ctrl+Z` undo, `⌘/Ctrl+Shift+Z` redo, `Delete`/`Backspace` removes the current selection, `⌘/Ctrl+D` duplicates it.
 
 Scroll to pan; `⌘/Ctrl` + scroll (or pinch on touch) to zoom. Use **Fit** to frame everything you've drawn.
 
@@ -45,7 +51,7 @@ Click the pencil icon in the ribbon, or run the **Create new whiteboard** comman
 ### Manual install
 
 1. Download `main.js`, `manifest.json`, and `styles.css` from the [latest release](https://github.com/rcanand/obsidian-pencil/releases).
-2. In your vault, create a folder `.obsidian/plugins/obsidian-pencil/`.
+2. In your vault, create a folder `.obsidian/plugins/pencil/`.
 3. Copy the three files into that folder.
 4. Open **Settings → Community plugins** in Obsidian, reload the plugin list, and enable **Pencil**.
 
@@ -67,6 +73,10 @@ Everything you draw is saved automatically to the `.pencil` file, including your
 
 - Pressure sensitivity is on by default for pen input. Turn it off from the toolbar if you want uniform strokes.
 - `.pencil` files are plain JSON, so they're diffable, sync-friendly, and inspectable.
+
+## License
+
+[MIT](LICENSE)
 
 ## Author
 

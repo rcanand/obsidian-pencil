@@ -82,7 +82,7 @@
 	border-radius: 50%;
 	border: 2px solid transparent;
 	cursor: pointer;
-	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.4);
+	box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45);
 }
 
 .pencil-toolbar .pencil-swatch.is-active {
@@ -172,4 +172,128 @@
 	border-top: 1px solid #2a2a2a;
 	user-select: none;
 	-webkit-user-select: none;
+}
+
+.pencil-canvas-wrap,
+.pencil-canvas-wrap * {
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-touch-callout: none;
+}
+
+.pencil-canvas-wrap[data-tool="pencil"],
+.pencil-canvas-wrap[data-tool="highlighter"],
+.pencil-canvas-wrap[data-tool="eraser"] {
+	cursor: crosshair;
+}
+
+.pencil-canvas-wrap[data-tool="pan"] {
+	cursor: grab;
+}
+
+.pencil-toolbar .pencil-needs-selection {
+	opacity: 0.4;
+}
+
+.pencil-toolbar.has-selection .pencil-needs-selection {
+	opacity: 1;
+}
+
+.pencil-unreadable {
+	display: none;
+	max-width: 420px;
+	margin: 15% auto 0;
+	padding: 0 20px;
+	text-align: center;
+	line-height: 1.5;
+}
+
+.pencil-root.is-unreadable > .pencil-unreadable {
+	display: block;
+}
+
+.pencil-root.is-unreadable > :not(.pencil-unreadable) {
+	display: none;
+}
+
+/* Drawings inside notes */
+
+.pencil-embed {
+	position: relative;
+	width: fit-content;
+	min-width: 120px;
+	outline: none;
+	max-width: 100%;
+}
+
+.pencil-embed-picture {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	border-radius: 6px;
+	border: 1px solid var(--background-modifier-border);
+}
+
+.pencil-embed-empty {
+	min-width: 260px;
+	padding: 28px 16px;
+	text-align: center;
+	color: var(--text-muted);
+	border: 1px dashed var(--background-modifier-border);
+	border-radius: 6px;
+}
+
+.pencil-embed-bar {
+	position: absolute;
+	top: 6px;
+	right: 6px;
+	display: flex;
+	gap: 2px;
+	padding: 2px;
+	border-radius: 6px;
+	background-color: var(--background-primary);
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+	opacity: 0;
+}
+
+.pencil-embed:hover .pencil-embed-bar,
+.pencil-embed:focus-within .pencil-embed-bar,
+.is-mobile .pencil-embed-bar {
+	opacity: 1;
+}
+
+@media print {
+	.pencil-embed-bar {
+		display: none;
+	}
+}
+
+.pencil-embed.is-editing {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	resize: vertical;
+	min-height: 260px;
+	border-radius: 6px;
+	background-color: #1a1a1a;
+	color: #e6e6e6;
+	box-shadow: 0 0 0 2px #5b9dff;
+}
+
+.pencil-toolbar .pencil-done {
+	height: 30px;
+	padding: 0 14px;
+}
+
+/* Phones: one row that scrolls sideways, to leave the room to the drawing. */
+.is-phone .pencil-toolbar {
+	flex-wrap: nowrap;
+	overflow-x: auto;
+	touch-action: pan-x;
+	scrollbar-width: none;
+}
+
+.is-phone .pencil-toolbar > * {
+	flex-shrink: 0;
 }

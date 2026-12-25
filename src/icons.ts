@@ -80,6 +80,25 @@ const LUCIDE_24: Record<string, string> = {
 		<line x1="4" y1="13" x2="20" y2="13" stroke-width="2.5" />
 		<line x1="4" y1="18" x2="20" y2="18" stroke-width="4.5" />
 	`,
+	"pencil-highlighter": `
+		<path d="m9 11-6 6v3h9l3-3" />
+		<path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" />
+	`,
+	"pencil-paper": `
+		<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+		<path d="M14 2v4a2 2 0 0 0 2 2h4" />
+		<path d="M8 13h8" />
+		<path d="M8 17h8" />
+	`,
+	"pencil-duplicate": `
+		<rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+		<path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+	`,
+	"pencil-export": `
+		<path d="M12 15V3" />
+		<path d="m7 8 5-5 5 5" />
+		<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+	`,
 };
 
 let registered = false;
@@ -114,4 +133,8 @@ export const ICON = {
 	trash: "pencil-trash",
 	clear: "pencil-clear",
 	pressure: "pencil-pressure",
+	highlighter: "pencil-highlighter",
+	paper: "pencil-paper",
+	duplicate: "pencil-duplicate",
+	export: "pencil-export",
 } as const;
