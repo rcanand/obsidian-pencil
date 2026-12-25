@@ -1,6 +1,6 @@
 {
 	"name": "obsidian-pencil",
-	"version": "1.1.0",
+	"version": "1.1.1",
 	"description": "Infinite whiteboard for handwriting with Apple Pencil.",
 	"main": "main.js",
 	"scripts": {

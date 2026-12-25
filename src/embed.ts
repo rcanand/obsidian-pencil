@@ -116,7 +116,7 @@ export class DrawingEmbed extends Component {
 		this.board = null;
 		this.root.empty();
 		this.root.removeClass("is-editing");
-		this.root.style.height = "";
+		this.root.style.removeProperty("height");
 		const data = this.drawing;
 		if (!data) {
 			this.root.createDiv({ cls: "pencil-embed-empty", text: "This drawing could not be read." });
@@ -165,7 +165,7 @@ export class DrawingEmbed extends Component {
 			onChange: () => this.saveSoon(),
 			onExport: () => this.board && this.plugin.openExport(this.file, this.board.getData()),
 			onDone: () => this.done(),
-			hasKeys: () => this.root.contains(document.activeElement),
+			hasKeys: () => this.root.contains(activeDocument.activeElement),
 		});
 		this.board.setData(this.drawing, true);
 		this.root.addEventListener("pointerdown", () => this.root.focus({ preventScroll: true }), { capture: true });

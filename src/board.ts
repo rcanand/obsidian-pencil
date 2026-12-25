@@ -980,7 +980,7 @@ export class Board {
 	}
 
 	private ownsKey(e: KeyboardEvent): boolean {
-		if (!this.opts.hasKeys() || document.querySelector(".modal-container, .menu")) return false;
+		if (!this.opts.hasKeys() || activeDocument.querySelector(".modal-container, .menu")) return false;
 		const el = e.target as HTMLElement | null;
 		if (!el || !el.tagName) return true;
 		if (["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName)) return false;

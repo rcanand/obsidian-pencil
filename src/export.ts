@@ -208,10 +208,10 @@ function pageContent(data: WhiteboardData, page: Page): string {
 
 async function deflate(bytes: Uint8Array): Promise<Uint8Array | null> {
 	try {
-		const Stream = (globalThis as unknown as { CompressionStream?: new (f: string) => ReadableWritablePair }).CompressionStream;
+		const Stream = (window as unknown as { CompressionStream?: new (f: string) => ReadableWritablePair<Uint8Array, Uint8Array> }).CompressionStream;
 		if (!Stream) return null;
 		const stream = new Blob([bytes]).stream().pipeThrough(new Stream("deflate"));
-		return new Uint8Array(await new Response(stream as ReadableStream).arrayBuffer());
+		return new Uint8Array(await new Response(stream).arrayBuffer());
 	} catch {
 		return null;
 	}
@@ -284,7 +284,7 @@ export async function toPng(data: WhiteboardData): Promise<Uint8Array> {
 	const w = a.maxX - a.minX;
 	const h = a.maxY - a.minY;
 	const scale = pngScale(w, h);
-	const canvas = document.createElement("canvas");
+	const canvas = createEl("canvas");
 	canvas.width = Math.max(1, Math.round(w * scale));
 	canvas.height = Math.max(1, Math.round(h * scale));
 	const ctx = canvas.getContext("2d");

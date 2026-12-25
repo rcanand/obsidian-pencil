@@ -291,7 +291,6 @@
 	flex-wrap: nowrap;
 	overflow-x: auto;
 	touch-action: pan-x;
-	scrollbar-width: none;
 }
 
 .is-phone .pencil-toolbar > * {

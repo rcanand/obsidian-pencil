@@ -130,7 +130,7 @@ export default class PencilPlugin extends Plugin {
 	}
 
 	private newDrawing(): string {
-		const dark = this.settings.newPaper === "match" ? document.body.hasClass("theme-dark") : this.settings.newPaper === "dark";
+		const dark = this.settings.newPaper === "match" ? activeDocument.body.hasClass("theme-dark") : this.settings.newPaper === "dark";
 		return serializeData(emptyData({ color: dark ? "dark" : "white", pattern: "plain" }));
 	}
 

@@ -80,7 +80,7 @@ export class ExportModal extends Modal {
 			made = await this.app.vault.create(path, toSvg(data));
 		} else {
 			const bytes = this.format === "pdf" ? await toPdf(data, this.page) : await toPng(data);
-			made = await this.app.vault.createBinary(path, bytes.buffer as ArrayBuffer);
+			made = await this.app.vault.createBinary(path, bytes.buffer);
 		}
 		this.plugin.settings.lastExport = { format: this.format, page: this.page, white: this.white };
 		await this.plugin.saveSettings();
